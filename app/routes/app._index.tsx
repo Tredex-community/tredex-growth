@@ -151,9 +151,16 @@ export default function Home() {
         </s-stack>
       </s-section>
 
+      <s-section slot="aside" heading="Creative studio">
+        <s-stack direction="block" gap="small-200">
+          <s-paragraph>Turn any product into ready-to-run ads in three sizes.</s-paragraph>
+          <s-link href="/app/studio">Make an ad</s-link>
+        </s-stack>
+      </s-section>
+
       <s-section slot="aside" heading="Coming next">
         <s-unordered-list>
-          <s-list-item>Creative studio: ad images and videos from your product photos</s-list-item>
+          <s-list-item>Video ads in the creative studio</s-list-item>
           <s-list-item>Meta ads autopilot within your budget cap</s-list-item>
           <s-list-item>Weekly growth report by email and WhatsApp</s-list-item>
         </s-unordered-list>

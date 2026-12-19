@@ -20,6 +20,7 @@ export default function App() {
       <s-app-nav>
         <s-link href="/app">Home</s-link>
         <s-link href="/app/health">Store health</s-link>
+        <s-link href="/app/studio">Creative studio</s-link>
         <s-link href="/app/onboarding">Setup</s-link>
       </s-app-nav>
       <Outlet />

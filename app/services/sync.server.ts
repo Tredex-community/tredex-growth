@@ -15,6 +15,7 @@ const PRODUCTS_QUERY = `#graphql
         id title handle status descriptionHtml productType vendor
         totalInventory tracksInventory onlineStoreUrl
         category { name }
+        featuredMedia { preview { image { url } } }
         seo { title description }
         mediaCount { count }
         media(first: 10) { nodes { alt mediaContentType } }

@@ -71,6 +71,9 @@ model ProductSnapshot {
   seoTitle           String?
   seoDescription     String?
   onlineStoreUrl     String?
+  imageUrl           String?
+  summary            String?
+  bestDiscountPct    Int?
   syncedAt           DateTime @default(now())
 
   @@unique([shop, productId])
@@ -100,6 +103,25 @@ model HealthReport {
   createdAt DateTime @default(now())
   score     Int
   data      String
+
+  @@index([shop, createdAt])
+}
+
+// A saved ad design. Images are rendered on demand from these settings,
+// so nothing large is stored.
+model Creative {
+  id           String   @id @default(cuid())
+  shop         String
+  productId    String
+  productTitle String
+  template     String
+  brandColor   String
+  headline     String
+  subline      String
+  cta          String
+  badge        String?
+  priceLine    String?
+  createdAt    DateTime @default(now())
 
   @@index([shop, createdAt])
 }

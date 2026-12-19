@@ -27,6 +27,9 @@ function facts(overrides: Partial<ProductFacts> = {}): ProductFacts {
     seoTitle: "Test product",
     seoDescription: "A test product",
     onlineStoreUrl: null,
+    imageUrl: null,
+    summary: null,
+    bestDiscountPct: null,
     ...overrides,
   };
 }

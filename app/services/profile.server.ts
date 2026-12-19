@@ -16,6 +16,7 @@ export function saveProfile(shop: string, input: OnboardingInput) {
 // Removes everything we store about a shop (used by the shop/redact webhook).
 export async function deleteShopData(shop: string) {
   await prisma.$transaction([
+    prisma.creative.deleteMany({ where: { shop } }),
     prisma.healthReport.deleteMany({ where: { shop } }),
     prisma.syncRun.deleteMany({ where: { shop } }),
     prisma.productSnapshot.deleteMany({ where: { shop } }),

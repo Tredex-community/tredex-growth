@@ -31,6 +31,9 @@ export async function runHealthCheck(shop: string) {
     seoTitle: s.seoTitle,
     seoDescription: s.seoDescription,
     onlineStoreUrl: s.onlineStoreUrl,
+    imageUrl: s.imageUrl,
+    summary: s.summary,
+    bestDiscountPct: s.bestDiscountPct,
   }));
 
   const report = buildReport(facts, { orders30d: sync?.orders30d ?? 0 });
