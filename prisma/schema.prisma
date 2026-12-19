@@ -1,0 +1,105 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+// Answers from the 5 onboarding questions, one row per store.
+model ShopProfile {
+  id             String   @id @default(cuid())
+  shop           String   @unique
+  sells          String
+  audience       String
+  countries      String
+  monthlyBudget  Float
+  budgetCurrency String   @default("USD")
+  goal           String
+  onboardedAt    DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+// The facts the health check needs about each product, refreshed on every sync.
+model ProductSnapshot {
+  id                 String   @id @default(cuid())
+  shop               String
+  productId          String
+  title              String
+  handle             String
+  status             String
+  productType        String?
+  categoryName       String?
+  vendor             String?
+  descriptionWords   Int
+  imageCount         Int
+  imagesMissingAlt   Int
+  minPrice           Float
+  maxPrice           Float
+  currency           String
+  zeroPriceVariants  Int
+  compareAtNotHigher Int
+  totalInventory     Int?
+  tracksInventory    Boolean
+  seoTitle           String?
+  seoDescription     String?
+  onlineStoreUrl     String?
+  syncedAt           DateTime @default(now())
+
+  @@unique([shop, productId])
+  @@index([shop])
+}
+
+// One row per store sync, with the order totals for the last 30 days.
+model SyncRun {
+  id           String    @id @default(cuid())
+  shop         String
+  startedAt    DateTime  @default(now())
+  finishedAt   DateTime?
+  status       String
+  productCount Int       @default(0)
+  orders30d    Int       @default(0)
+  revenue30d   Float     @default(0)
+  currency     String?
+  error        String?
+
+  @@index([shop, startedAt])
+}
+
+// A saved health check result. `data` holds the full report as JSON.
+model HealthReport {
+  id        String   @id @default(cuid())
+  shop      String
+  createdAt DateTime @default(now())
+  score     Int
+  data      String
+
+  @@index([shop, createdAt])
+}
