@@ -25,6 +25,7 @@
     "node": "^22.20.0 || >=24.5.0"
   },
   "dependencies": {
+    "@flydotio/litestream": "^1.0.1",
     "@fontsource/inter": "^5.3.2",
     "@prisma/client": "^6.19.0",
     "@react-router/dev": "7.18.2",
@@ -84,5 +85,8 @@
     "overrides": {
       "qs": "^6.16.0"
     }
+  },
+  "dockerfile": {
+    "litestream": true
   }
 }
